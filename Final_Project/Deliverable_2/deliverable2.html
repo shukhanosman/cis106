@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>deliverable2.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> or <div class="page"></div> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h1 id="deliverable-2--setting-up-the-web-server">Deliverable 2 – Setting Up the Web Server</h1>
+<h2 id="1-server-hardware-specifications-virtual-machine-settings">1. Server Hardware Specifications (Virtual Machine Settings)</h2>
+<p>The Debian Web Server virtual machine was created using Oracle VirtualBox. The virtual machine settings are shown in the screenshot below.</p>
+<p><img src="webserver_properites.png" alt="img"></p>
+<h2 id="2-debian-login-screen">2. Debian Login Screen</h2>
+<p>The screenshot below shows the Debian server console after logging in to the server.
+<img src="debian_login_screen.png" alt="img"></p>
+<h2 id="3-ip-address-of-the-debian-server-virtual-machine">3. IP Address of the Debian Server Virtual Machine</h2>
+<p>To find the IP address of my Debian Server virtual machine, I used the following command: <code>ip -br addr</code></p>
+<p><img src="ip_address.png" alt="img"></p>
+<h2 id="4-work-with-firewall-in-debian">4. Work with Firewall in Debian</h2>
+<h2 id="firewall">FIREWALL</h2>
+<ul>
+<li>
+<p>A firewall helps protect a computer by controlling incoming and outgoing network traffic.</p>
+</li>
+<li>
+<p>In Debian, UFW (Uncomplicated Firewall) is used to manage firewall rules.</p>
+</li>
+<li>
+<p><strong>How do you check if the Firewall is running?</strong></p>
+<ul>
+<li><strong>Command:</strong>
+<ul>
+<li><code>sudo ufw status</code></li>
+</ul>
+</li>
+<li>This command checks the status of the UFW firewall. It tells me whether the firewall is active or inactive and displays the firewall rules if it is active.</li>
+<li>If the firewall is running, the output will show:
+<ul>
+<li><code>Status: active</code></li>
+</ul>
+</li>
+<li>If the firewall is not running, the output will show:
+<ul>
+<li><code>Status: inactive</code></li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>How do you disable the Firewall?</strong></p>
+<ul>
+<li><strong>Command:</strong>
+<ul>
+<li><code>sudo ufw disable</code></li>
+</ul>
+</li>
+<li>This command disables the UFW firewall. When the firewall is disabled, it will no longer enforce its configured firewall rules.</li>
+</ul>
+</li>
+<li>
+<p><strong>How do you add Apache to the Firewall?</strong></p>
+<ul>
+<li>
+<p><strong>Command:</strong></p>
+<ul>
+<li><code>sudo ufw allow 'Apache'</code></li>
+</ul>
+</li>
+<li>
+<p>This command allows Apache web server traffic through the firewall using the Apache firewall profile.</p>
+</li>
+<li>
+<p>If the Apache profile is not available, I can use:</p>
+<ul>
+<li><code>sudo ufw allow 80/tcp</code></li>
+</ul>
+</li>
+<li>
+<p>This command allows incoming HTTP traffic through TCP port 80, which is the default port used by Apache for regular web traffic.</p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Examples</strong></p>
+<ul>
+<li>Check the firewall status:
+<ul>
+<li><code>sudo ufw status</code></li>
+</ul>
+</li>
+<li>Disable the firewall:
+<ul>
+<li><code>sudo ufw disable</code></li>
+</ul>
+</li>
+<li>Allow Apache through the firewall:
+<ul>
+<li><code>sudo ufw allow 'Apache'</code></li>
+</ul>
+</li>
+<li>Allow HTTP traffic through port 80:
+<ul>
+<li><code>sudo ufw allow 80/tcp</code></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<h2 id="5-working-with-apache-commands">5. Working with Apache Commands</h2>
+<h3 id="1-how-do-you-check-if-apache-is-running">1. How do you check if Apache is running?</h3>
+<ul>
+<li>
+<p><strong>Command:</strong></p>
+<ul>
+<li><code>sudo systemctl status apache2</code></li>
+</ul>
+</li>
+<li>
+<p>This command checks the current status of the Apache web server. It tells me whether Apache is running, stopped, or has an error. If Apache is running properly, the status will show <strong>active (running)</strong>.</p>
+</li>
+</ul>
+<p><img src="apache_staus.png" alt="img"></p>
+<h3 id="2-how-do-you-stop-apache">2. How do you stop Apache?</h3>
+<ul>
+<li>
+<p><strong>Command:</strong></p>
+<ul>
+<li><code>sudo systemctl stop apache2</code></li>
+</ul>
+</li>
+<li>
+<p>This command stops the Apache web server. After running this command, the web server will no longer serve webpages until it is started again.</p>
+</li>
+</ul>
+<p><img src="stop_apache.png" alt="img"></p>
+<h3 id="3-how-do-you-restart-apache">3. How do you restart Apache?</h3>
+<ul>
+<li>
+<p><strong>Command:</strong></p>
+<ul>
+<li><code>sudo systemctl restart apache2</code></li>
+</ul>
+</li>
+<li>
+<p>This command restarts the Apache web server. It stops Apache and starts it again. This is useful after making changes to Apache configuration files.</p>
+</li>
+</ul>
+<p><img src="apache_restart.png" alt="img"></p>
+<h3 id="4-what-is-the-command-used-to-test-apache-configuration">4. What is the command used to test Apache configuration?</h3>
+<ul>
+<li>
+<p><strong>Command:</strong></p>
+<ul>
+<li><code>sudo apache2ctl configtest</code></li>
+</ul>
+</li>
+<li>
+<p>This command checks Apache configuration files for syntax errors. If the configuration is correct, it will display <strong>Syntax OK</strong>. It helps me make sure there are no configuration errors before restarting Apache.</p>
+</li>
+</ul>
+<p><img src="apache_configuration.png" alt="img"></p>
+<h3 id="5-what-is-the-command-used-to-check-the-installed-version-of-apache">5. What is the command used to check the installed version of Apache?</h3>
+<ul>
+<li>
+<p><strong>Command:</strong></p>
+<ul>
+<li><code>sudo apache2 -v</code></li>
+</ul>
+</li>
+<li>
+<p>This command displays the installed Apache version and the build information. It helps me identify which version of Apache is installed on my Debian server.</p>
+</li>
+</ul>
+<p><img src="apache_version.png" alt="img"></p>
+<h3 id="6-what-are-some-common-configuration-files-for-apache">6. What are some common configuration files for Apache?</h3>
+<ul>
+<li>
+<p><strong>Common Apache configuration files and directories:</strong></p>
+<ul>
+<li>
+<p><code>/etc/apache2/apache2.conf</code></p>
+<ul>
+<li>This is the main Apache configuration file. It contains the main settings for the Apache web server.</li>
+</ul>
+</li>
+<li>
+<p><code>/etc/apache2/ports.conf</code></p>
+<ul>
+<li>This file defines the ports Apache listens on, such as port 80 for HTTP.</li>
+</ul>
+</li>
+<li>
+<p><code>/etc/apache2/sites-available/</code></p>
+<ul>
+<li>This directory contains configuration files for websites that can be enabled on Apache.</li>
+</ul>
+</li>
+<li>
+<p><code>/etc/apache2/sites-enabled/</code></p>
+<ul>
+<li>This directory contains the website configurations that are currently enabled.</li>
+</ul>
+</li>
+<li>
+<p><code>/etc/apache2/mods-available/</code></p>
+<ul>
+<li>This directory contains available Apache modules.</li>
+</ul>
+</li>
+<li>
+<p><code>/etc/apache2/mods-enabled/</code></p>
+<ul>
+<li>This directory contains the Apache modules that are currently enabled.</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Command to list the Apache configuration files:</strong></p>
+<ul>
+<li><code>ls /etc/apache2</code></li>
+</ul>
+</li>
+</ul>
+<p><img src="apache_config_files.png" alt="img"></p>
+<h3 id="7-where-does-apache-store-logs">7. Where does Apache store logs?</h3>
+<ul>
+<li>
+<p>Apache stores its log files in the following directory:</p>
+<ul>
+<li><code>/var/log/apache2/</code></li>
+</ul>
+</li>
+<li>
+<p>Apache uses log files to record information about website requests, errors, and server activity.</p>
+</li>
+<li>
+<p><strong>Common log files:</strong></p>
+<ul>
+<li>
+<p><code>access.log</code></p>
+<ul>
+<li>Records requests made to the web server, such as visitors accessing webpages.</li>
+</ul>
+</li>
+<li>
+<p><code>error.log</code></p>
+<ul>
+<li>Records errors and problems that occur while Apache is running.</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Command to list the Apache log files:</strong></p>
+<ul>
+<li><code>ls /var/log/apache2</code></li>
+</ul>
+</li>
+</ul>
+<p><img src="list_apache_logfiles.png" alt="img"></p>
+<h3 id="8-what-are-some-basic-commands-we-can-use-to-review-logs">8. What are some basic commands we can use to review logs?</h3>
+<ul>
+<li>
+<p><strong>Commands:</strong></p>
+<ul>
+<li>
+<p><code>sudo tail /var/log/apache2/access.log</code></p>
+<ul>
+<li>Displays the last 10 lines of the Apache access log.</li>
+</ul>
+</li>
+<li>
+<p><code>sudo tail -n 8 /var/log/apache2/access.log</code></p>
+<ul>
+<li>Displays the last 8 lines of the access log.</li>
+</ul>
+</li>
+<li>
+<p><code>sudo tail -f /var/log/apache2/access.log</code></p>
+<ul>
+<li>Continuously displays new entries added to the access log in real time.</li>
+</ul>
+</li>
+<li>
+<p><code>sudo tail /var/log/apache2/error.log</code></p>
+<ul>
+<li>Displays the last 10 lines of the Apache error log.</li>
+</ul>
+</li>
+<li>
+<p><code>sudo less /var/log/apache2/error.log</code></p>
+<ul>
+<li>Opens the error log so I can scroll through and review the log entries.</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p><img src="recent_log_8.png" alt="img"></p>
+
+</body>
+</html>
