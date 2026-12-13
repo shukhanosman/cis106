@@ -20,6 +20,8 @@ The `git clone` command is used to download a copy of a repository from GitHub t
   - Enter the downloaded repository:
     - `cd Debian_website`
 
+![image](git_clone.png)
+
 ---
 
 ## GIT COMMANDS (`git`)
@@ -143,6 +145,8 @@ The `zip` command is used to compress files and directories into a ZIP archive. 
   - Compress an entire directory:
     - `zip -r backup.zip Documents/`
 
+![image](zip_file.png)
+
 ---
 
 ## UNZIP COMMAND (`unzip`)
@@ -169,6 +173,8 @@ The `unzip` command is used to extract files from a ZIP archive.
     - `unzip backup.zip -d Documents/`
   - List the contents of a ZIP file:
     - `unzip -l backup.zip`
+
+![image](unzip_file.png)
 
 ---
 
@@ -275,7 +281,7 @@ The `man` command displays the manual page for a Linux command. It provides info
     - `man mkdir`
   - Search manual page descriptions for networking:
     - `man -k network`
-
+![image](man_grep.png)
 ---
 
 ## APROPOS COMMAND (`apropos`)
@@ -401,6 +407,7 @@ The `echo` command displays text or variable values in the terminal. It can also
     - `echo "Hello Linux" > hello.txt`
   - Add text to an existing file:
     - `echo "Welcome to Debian" >> hello.txt`
+![image](echo.png)
 
 ---
 
@@ -430,6 +437,7 @@ Wildcards are special characters used to match filenames and patterns. They make
     - `ls [abc]*`
   - Display files beginning with a number:
     - `ls [0-9]*`
+![image](wildcards.png)
 
 ---
 
@@ -457,7 +465,7 @@ Brace expansion allows the shell to generate multiple strings from one command. 
     - `echo {A..E}`
   - Create several folders:
     - `mkdir folder{1..4}`
-
+![image](brace_expansion.png)
 ---
 
 ## NANO COMMAND (`nano`)
