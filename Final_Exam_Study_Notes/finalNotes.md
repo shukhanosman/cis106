@@ -1026,6 +1026,54 @@ The `wc` command is used to count the number of lines, words, and bytes in a fil
 
 ---
 
+## SORT COMMAND (`sort`)
+
+The `sort` command is used to arrange lines of text in alphabetical, numerical, or reverse order.
+
+- **Usage**
+  - Used to arrange text in alphabetical order (A–Z).
+  - The `-r` option sorts in reverse order (Z–A).
+  - The `-n` option sorts numbers in numerical order.
+  - The `-u` option removes duplicate lines while sorting.
+  - The `-f` option ignores uppercase and lowercase differences.
+  - It is useful when organizing and sorting information in files.
+
+- **Formula**
+  - `sort filename`
+  - `sort -r filename`
+  - `sort -n filename`
+  - `sort -u filename`
+  - `sort -f filename`
+  - `sort -k 2 filename`
+
+- **Examples**
+  - Sort names alphabetically:
+    - `sort names.txt`
+  - Sort in reverse alphabetical order:
+    - `sort -r names.txt`
+  - Sort numbers numerically:
+    - `sort -n numbers.txt`
+  - Sort and remove duplicate lines:
+    - `sort -u names.txt`
+  - Sort without considering uppercase or lowercase:
+    - `sort -f names.txt`
+  - Sort based on the second field:
+    - `sort -k 2 students.txt`
+  - Save sorted output into another file:
+    - `sort names.txt -o sorted.txt`
+
+- **Using Pipe (`|`)**
+  - Sort the output of another command:
+    - `ls | sort`
+  - Sort the contents of a file:
+    - `cat names.txt | sort`
+  - Sort numbers from a file:
+    - `cat numbers.txt | sort -n`
+  - Search for Linux and sort the matching lines:
+    - `cat notes.txt | grep "Linux" | sort`
+![sort](sort.png)
+
+---
 ## QUICK COMMAND REFERENCE
 
 | Command | Purpose |
