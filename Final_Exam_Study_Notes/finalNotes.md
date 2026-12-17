@@ -14,7 +14,7 @@ The `git clone` command is used to download a copy of a repository from GitHub t
   - `git clone repository_URL`
   - `git clone repository_URL directory_name`
 
-- **Examples**
+- **Examples** 
   - Clone a GitHub repository:
     - `git clone https://github.com/shukhanosman/Debian_website.git`
   - Enter the downloaded repository:
@@ -118,7 +118,7 @@ The `pandoc` command is used to convert documents from one format to another. It
     - `pandoc finalNotes.md -o finalNotes.pdf`
   - Convert Markdown into HTML:
     - `pandoc finalNotes.md -o finalNotes.html`
-
+![pandoc](pandoc.png)
 ---
 
 ## ZIP COMMAND (`zip`)
@@ -490,7 +490,7 @@ The `nano` command opens a simple text editor in the terminal. It allows users t
     - `Ctrl + O`
   - Exit Nano:
     - `Ctrl + X`
-
+![nano](nano.png)
 ---
 
 ## CHMOD COMMAND (`chmod`)
@@ -649,6 +649,7 @@ The `cat` command is used to display the contents of a file in the terminal. It 
     - `cat > newfile.txt`
   - Display line numbers:
     - `cat -n notes.txt`
+- ![cat](cat.png)
 
 ---
 
@@ -807,6 +808,7 @@ The `mkdir` command is used to create new directories in Linux.
     - `mkdir Pictures Videos Music`
   - Create parent and child directories:
     - `mkdir -p Projects/Linux/Notes`
+- ![mkdir -p](mkdir-p.png)
 
 ---
 
@@ -831,7 +833,7 @@ The `mv` command is used to move or rename files and directories.
     - `mv oldname.txt newname.txt`
   - Move a directory:
     - `mv Pictures/ Documents/`
-
+![move-file-dir](move-file-dir.png)
 ---
 
 ## TAC COMMAND (`tac`)
@@ -904,6 +906,7 @@ The `touch` command is used to create an empty file or update the timestamp of a
     - `touch file1.txt file2.txt file3.txt`
   - Update the timestamp of a file:
     - `touch existing.txt`
+![touch](touch.png)
 
 ---
 
